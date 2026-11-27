@@ -1,0 +1,92 @@
+# =============================================================================
+# Secrets
+# =============================================================================
+# Local environment variables (DISCOGS_TOKEN, etc.). Never committed: once a
+# secret reaches a public repo it stays in the git history even if deleted.
+.env
+.env.*
+# The template with variable names and no real values IS committed.
+!.env.example
+
+# =============================================================================
+# Private notes
+# =============================================================================
+# Personal learning notes, kept local only.
+notes/
+
+# =============================================================================
+# Credentials
+# =============================================================================
+# Defense in depth: if a credential file is ever copied into the repo by
+# mistake, git still refuses to see it.
+*.pem
+*.key
+*.p12
+credentials.json
+.aws/
+
+# =============================================================================
+# Local data
+# =============================================================================
+# Discogs dumps and generated Parquet files: several GB each, and files derived
+# from the marketplace API are Restricted Data that must never be published.
+# Note: *.csv is NOT ignored on purpose, because dbt seeds are versioned CSVs.
+data/
+*.xml.gz
+*.parquet
+
+# =============================================================================
+# Python
+# =============================================================================
+# Virtual environment: machine-specific, regenerated with `uv sync`.
+.venv/
+# Bytecode caches created when importing modules.
+__pycache__/
+*.pyc
+# Tool caches, regenerated on every run.
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# =============================================================================
+# Terraform
+# =============================================================================
+# Provider binaries downloaded by `terraform init`.
+.terraform/
+# State files: they map code to real resources and can contain sensitive
+# values in plain text. Stored remotely in S3, never in git.
+*.tfstate
+*.tfstate.*
+# Crash logs can include sensitive data from the state.
+crash.log
+crash.*.log
+# Variable files may hold environment-specific or sensitive values.
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+# NOTE: .terraform.lock.hcl is NOT ignored on purpose: like uv.lock, it pins
+# exact provider versions and hashes, so it must be committed.
+
+# =============================================================================
+# dbt
+# =============================================================================
+# Compiled SQL and run artifacts, regenerated on every dbt command.
+target/
+# Installed dbt packages, regenerated with `dbt deps`.
+dbt_packages/
+logs/
+
+# =============================================================================
+# Local tool settings
+# =============================================================================
+# Per-user Claude Code settings (may include local permissions).
+.claude/settings.local.json
+
+# =============================================================================
+# OS and editors
+# =============================================================================
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
